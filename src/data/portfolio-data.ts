@@ -2,6 +2,8 @@ import { SkillItem, ProjectItem, GuestbookEntry, SiteContent } from '@/types/por
 import { supabase } from '@/lib/supabase';
 import { applyThemeColors, applyThemeStyle, DEFAULT_THEME_COLOR, DEFAULT_TERTIARY_COLOR } from '@/lib/theme-colors';
 
+export const CV_LINKTREE_URL = 'https://linktr.ee/jherycotakizawaa';
+
 export const skillsData: SkillItem[] = [
   { name: 'Next.js 15 (App Router)', category: 'frontend', level: '94%', tag: 'Core Stack' },
   { name: 'React 19 & TypeScript', category: 'frontend', level: '92%', tag: 'Frontend' },

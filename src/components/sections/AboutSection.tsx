@@ -6,7 +6,7 @@ import { useTheme } from 'next-themes';
 import { Cpu, ArrowUpRight, Sliders } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { SkillCategory } from '@/types/portfolio';
-import { skillsData, defaultSiteContent, fetchRemoteSiteContent, getStoredSiteContent } from '@/data/portfolio-data';
+import { CV_LINKTREE_URL, skillsData, defaultSiteContent, fetchRemoteSiteContent, getStoredSiteContent } from '@/data/portfolio-data';
 import { techLogos } from '@/data/tech-logos';
 import LogoLoop from '@/components/ui/LogoLoop';
 import ScrollReveal from '@/components/ui/ScrollReveal';
@@ -168,18 +168,30 @@ export function AboutSection({ onOpenDetailAbout }: AboutSectionProps) {
                 </p>
               </div>
 
-              <Magnetic strength={0.22}>
+              <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   href="/about"
                   onClick={() => onOpenDetailAbout?.()}
-                  className="group inline-flex items-center gap-3 bg-primary hover:bg-tertiary font-bold text-xs sm:text-sm pl-5 pr-2 py-2 rounded-full orange-glow-hover transition-all cursor-pointer w-fit active:scale-[0.97]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-hairline text-xs font-sans font-semibold text-neutral-800 dark:text-neutral-200 hover:text-primary hover:border-primary/40 transition-all cursor-pointer"
                 >
-                  <span>Detail Profile &amp; CV</span>
-                  <span className="w-7 h-7 rounded-full bg-neutral-950 text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
-                    <ArrowUpRight className="w-3.5 h-3.5 text-white" />
-                  </span>
+                  <span>Detail Profile</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
-              </Magnetic>
+
+                <Magnetic strength={0.22}>
+                  <a
+                    href={CV_LINKTREE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-3 bg-primary hover:bg-tertiary font-bold text-xs sm:text-sm pl-5 pr-2 py-2 rounded-full orange-glow-hover transition-all cursor-pointer w-fit active:scale-[0.97]"
+                  >
+                    <span>View CV</span>
+                    <span className="w-7 h-7 rounded-full bg-neutral-950 text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+                      <ArrowUpRight className="w-3.5 h-3.5 text-white" />
+                    </span>
+                  </a>
+                </Magnetic>
+              </div>
             </div>
           </div>
         </div>

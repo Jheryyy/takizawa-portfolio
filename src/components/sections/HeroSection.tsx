@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { FileText, ArrowRight } from 'lucide-react';
+import { FileText, ArrowRight, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ProjectCategory } from '@/types/portfolio';
-import { defaultSiteContent, fetchRemoteSiteContent, getStoredSiteContent } from '@/data/portfolio-data';
+import { CV_LINKTREE_URL, defaultSiteContent, fetchRemoteSiteContent, getStoredSiteContent } from '@/data/portfolio-data';
 import TextType from '@/components/ui/TextType';
 import Magnetic from '@/components/ui/Magnetic';
 
@@ -201,13 +201,16 @@ export function HeroSection({ onSelectCategory: _onSelectCategory }: HeroSection
             </Magnetic>
 
             <Magnetic strength={0.2}>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-surface/80 hover:bg-surface backdrop-blur-md border border-hairline text-neutral-900 dark:text-white font-sans text-xs sm:text-sm font-semibold transition-all duration-300 hover:border-primary/40 active:scale-[0.97] cursor-pointer"
+              <a
+                href={CV_LINKTREE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-surface/80 hover:bg-surface backdrop-blur-md border border-hairline text-neutral-900 dark:text-white font-sans text-xs sm:text-sm font-semibold transition-all duration-300 hover:border-primary/40 active:scale-[0.97] cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-primary" />
-                <span>View CV &amp; Credentials</span>
-              </Link>
+                <span>View CV</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
             </Magnetic>
           </div>
 

@@ -51,7 +51,7 @@ export default function NotFound() {
             className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-canvas border border-hairline hover:border-primary/50 font-sans font-semibold text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 transition-all"
           >
             <User className="w-4 h-4 text-primary" />
-            <span>About &amp; CV</span>
+            <span>Profile &amp; Credentials</span>
           </Link>
         </div>
       </div>

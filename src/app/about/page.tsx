@@ -11,10 +11,10 @@ import {
   Cpu,
   Terminal,
   ShieldCheck,
-  Download,
+  ExternalLink,
 } from 'lucide-react';
 import { SkillCategory, SiteContent } from '@/types/portfolio';
-import { defaultSiteContent, fetchRemoteSiteContent, getStoredSiteContent } from '@/data/portfolio-data';
+import { CV_LINKTREE_URL, defaultSiteContent, fetchRemoteSiteContent, getStoredSiteContent } from '@/data/portfolio-data';
 import { FooterSection } from '@/components/sections/FooterSection';
 import { Toast } from '@/components/ui/Toast';
 import ScrollReveal from '@/components/ui/ScrollReveal';
@@ -171,18 +171,15 @@ export default function AboutDetailPage() {
               </ul>
 
               <div className="no-print pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (typeof window !== 'undefined') {
-                      window.print();
-                    }
-                  }}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-tertiary text-white font-mono text-xs font-bold transition-all shadow-sm cursor-pointer hover:shadow-primary/30"
+                <a
+                  href={CV_LINKTREE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-tertiary font-mono text-xs font-bold transition-all shadow-sm cursor-pointer hover:shadow-primary/30"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download / Print CV</span>
-                </button>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Open CV on Linktree</span>
+                </a>
               </div>
             </div>
           </div>

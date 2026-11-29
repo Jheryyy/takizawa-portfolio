@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Copy, Mail } from 'lucide-react';
 import { SiInstagram, SiTiktok } from 'react-icons/si';
 import Magnetic from '@/components/ui/Magnetic';
+import { CV_LINKTREE_URL } from '@/data/portfolio-data';
 
 interface FooterSectionProps {
   onNotifyToast: (msg: string) => void;
@@ -105,6 +106,14 @@ export function FooterSection({ onNotifyToast }: FooterSectionProps) {
             <Link href="/#projects" className="hover:text-primary transition-colors py-1.5">
               Projects
             </Link>
+            <a
+              href={CV_LINKTREE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary transition-colors py-1.5"
+            >
+              CV
+            </a>
             <a
               href="mailto:jherycotakizawa@gmail.com"
               className="hover:text-primary transition-colors py-1.5 inline-flex items-center gap-1.5"
