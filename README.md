@@ -2,6 +2,9 @@
 
 Personal portfolio and creative software engineering showcase of **Jheryco Takizawa Natal Kristiawan** (`jtakizawa.my.id`), built with Next.js 15, React 19, TypeScript, Tailwind CSS v4, GSAP, Three.js, and Supabase.
 
+> **⚠️ Notice & Usage Restriction**
+> This repository is published strictly for showcase and portfolio review purposes. **Cloning, forking, copying, redistributing, or deploying this source code (in whole or in part) without explicit written permission from the author is strictly prohibited.**
+
 ---
 
 ## Features
@@ -28,36 +31,15 @@ Personal portfolio and creative software engineering showcase of **Jheryco Takiz
 
 ---
 
-## Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Jheryyy/porto.git
-cd porto
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Configure environment variables
-
-Copy `.env.example` to `.env.local` and fill in your values:
-
-```bash
-cp .env.example .env.local
-```
+## Environment Configuration (Reference)
 
 ```env
 # Supabase Public Client
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_URL=[https://your-project.supabase.co](https://your-project.supabase.co)
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
 # Site URL (Canonical & Sitemap)
-NEXT_PUBLIC_SITE_URL=https://jtakizawa.my.id
+NEXT_PUBLIC_SITE_URL=[https://jtakizawa.my.id](https://jtakizawa.my.id)
 
 # Server-Side Admin Authentication (Do NOT prefix with NEXT_PUBLIC_)
 ADMIN_USERNAME=
@@ -69,40 +51,3 @@ ADMIN_AUTH_SECRET=replace-with-random-32-char-secret
 
 # Optional Supabase Service Role Key for server-side admin API routes
 # SUPABASE_SERVICE_ROLE_KEY=
-```
-
-### 4. Run the development server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## Available Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Next.js development server |
-| `npm run build` | Build the production bundle |
-| `npm run start` | Start the production server |
-| `npm run lint` | Run Next.js ESLint checks |
-
----
-
-## Project Structure
-
-```text
-src/
-├── app/                # App Router pages, layouts, metadata, and API routes
-│   ├── about/          # Credentials & GitHub activity page
-│   ├── admin/          # Admin Studio dashboard
-│   ├── api/            # Admin auth, data CRUD, theme sync, GitHub, and image upload routes
-│   └── projects/[id]/  # Dynamic project case study pages
-├── components/         # UI, section, modal, theme, and admin components
-├── data/               # Default portfolio content and tech stack logos
-├── lib/                # Supabase client, auth helpers, project loaders, and theme utilities
-└── types/              # Shared TypeScript interfaces
-```
