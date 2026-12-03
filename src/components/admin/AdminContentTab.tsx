@@ -63,11 +63,11 @@ export function AdminContentTab({
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
             <h3 className="font-display font-bold text-lg text-primary">
-              Kelola Isi Konten, Bio &amp; Keahlian
+              Manage Content, Bio &amp; Skills
             </h3>
           </div>
           <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-slate-600'}`}>
-            Perubahan disimpan ke Supabase (`site_content`) dan langsung tampil pada Hero, About, serta halaman Credentials.
+            Changes are saved to Supabase (`site_content`) and reflected immediately on Hero, About, and Credentials pages.
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export function AdminContentTab({
                 : 'border-slate-300 hover:bg-slate-100 text-slate-700'
             }`}
           >
-            Reset Bawaan
+            Reset Default
           </button>
 
           <button
@@ -90,7 +90,7 @@ export function AdminContentTab({
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-tertiary font-mono text-xs font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
           >
             {savingContent ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-            <span>{savingContent ? 'Menyimpan...' : 'Simpan Perubahan'}</span>
+            <span>{savingContent ? 'Saving...' : 'Save Changes'}</span>
           </button>
         </div>
       </div>
@@ -104,12 +104,12 @@ export function AdminContentTab({
         >
           <div className="flex items-center gap-2 pb-2 border-b border-inherit">
             <Sparkles className="w-4 h-4 text-primary" />
-            <h4 className="font-display font-bold text-base">Profil &amp; Hero Section</h4>
+            <h4 className="font-display font-bold text-base">Profile &amp; Hero Section</h4>
           </div>
 
           <div className="space-y-3">
             <div className="space-y-1">
-              <label className="text-xs font-mono font-medium text-neutral-400">Salam Pembuka</label>
+              <label className="text-xs font-mono font-medium text-neutral-400">Greeting</label>
               <input
                 type="text"
                 value={siteContentForm.heroGreeting}
@@ -119,7 +119,7 @@ export function AdminContentTab({
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-mono font-medium text-neutral-400">Nama Tampilan</label>
+              <label className="text-xs font-mono font-medium text-neutral-400">Display Name</label>
               <input
                 type="text"
                 value={siteContentForm.heroName}
@@ -130,7 +130,7 @@ export function AdminContentTab({
 
             <div className="space-y-1.5 pt-1">
               <label className="text-xs font-mono font-medium text-neutral-400">
-                Judul Profesi Animasi (Typing Machine)
+                Animated Role Titles (Typing Machine)
               </label>
               <div className="flex flex-wrap gap-2 mb-2">
                 {siteContentForm.heroTypingTexts.map((txt, idx) => (
@@ -161,7 +161,7 @@ export function AdminContentTab({
                       onAddTypingText();
                     }
                   }}
-                  placeholder="Tambah profesi baru..."
+                  placeholder="Add new role..."
                   className={inputClass}
                 />
                 <button
@@ -169,13 +169,13 @@ export function AdminContentTab({
                   onClick={onAddTypingText}
                   className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-mono font-bold cursor-pointer shrink-0"
                 >
-                  + Tambah
+                  + Add
                 </button>
               </div>
             </div>
 
             <div className="space-y-1 pt-1">
-              <label className="text-xs font-mono font-medium text-neutral-400">Judul Slogan Filosofi</label>
+              <label className="text-xs font-mono font-medium text-neutral-400">Philosophy Headline</label>
               <textarea
                 rows={2}
                 value={siteContentForm.heroPhilosophyTitle}
@@ -187,7 +187,7 @@ export function AdminContentTab({
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-mono font-medium text-neutral-400">Deskripsi Filosofi</label>
+              <label className="text-xs font-mono font-medium text-neutral-400">Philosophy Description</label>
               <textarea
                 rows={3}
                 value={siteContentForm.heroPhilosophyDesc}
@@ -209,12 +209,12 @@ export function AdminContentTab({
           >
             <div className="flex items-center gap-2 pb-2 border-b border-inherit">
               <FileText className="w-4 h-4 text-primary" />
-              <h4 className="font-display font-bold text-base">Bagian About &amp; Bio</h4>
+              <h4 className="font-display font-bold text-base">About &amp; Bio Section</h4>
             </div>
 
             <div className="space-y-3">
               <div className="space-y-1">
-                <label className="text-xs font-mono font-medium text-neutral-400">Label Eyebrow About</label>
+                <label className="text-xs font-mono font-medium text-neutral-400">About Eyebrow Label</label>
                 <input
                   type="text"
                   value={siteContentForm.aboutEyebrow}
@@ -224,7 +224,7 @@ export function AdminContentTab({
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-mono font-medium text-neutral-400">Judul Utama H2 About</label>
+                <label className="text-xs font-mono font-medium text-neutral-400">About Main H2 Title</label>
                 <input
                   type="text"
                   value={siteContentForm.aboutTitle}
@@ -234,7 +234,7 @@ export function AdminContentTab({
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-mono font-medium text-neutral-400">Badge Sekolah &amp; Program</label>
+                <label className="text-xs font-mono font-medium text-neutral-400">School &amp; Program Badge</label>
                 <input
                   type="text"
                   value={siteContentForm.aboutSchoolBadge}
@@ -244,7 +244,7 @@ export function AdminContentTab({
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-mono font-medium text-neutral-400">Bio Paragraf 1</label>
+                <label className="text-xs font-mono font-medium text-neutral-400">Bio Paragraph 1</label>
                 <textarea
                   rows={3}
                   value={siteContentForm.aboutBioP1}
@@ -254,7 +254,7 @@ export function AdminContentTab({
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-mono font-medium text-neutral-400">Bio Paragraf 2</label>
+                <label className="text-xs font-mono font-medium text-neutral-400">Bio Paragraph 2</label>
                 <textarea
                   rows={3}
                   value={siteContentForm.aboutBioP2}
@@ -272,12 +272,12 @@ export function AdminContentTab({
           >
             <div className="flex items-center gap-2 pb-2 border-b border-inherit">
               <Mail className="w-4 h-4 text-primary" />
-              <h4 className="font-display font-bold text-base">Kontak &amp; Tautan Sosial</h4>
+              <h4 className="font-display font-bold text-base">Contact &amp; Social Links</h4>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-xs font-mono font-medium text-neutral-400">Email Utama</label>
+                <label className="text-xs font-mono font-medium text-neutral-400">Primary Email</label>
                 <input
                   type="email"
                   value={siteContentForm.contactEmail}
@@ -286,7 +286,7 @@ export function AdminContentTab({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-mono font-medium text-neutral-400">URL GitHub</label>
+                <label className="text-xs font-mono font-medium text-neutral-400">GitHub URL</label>
                 <input
                   type="url"
                   value={siteContentForm.githubUrl}
@@ -295,7 +295,7 @@ export function AdminContentTab({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-mono font-medium text-neutral-400">URL Instagram</label>
+                <label className="text-xs font-mono font-medium text-neutral-400">Instagram URL</label>
                 <input
                   type="url"
                   value={siteContentForm.instagramUrl}
@@ -304,7 +304,7 @@ export function AdminContentTab({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-mono font-medium text-neutral-400">URL TikTok</label>
+                <label className="text-xs font-mono font-medium text-neutral-400">TikTok URL</label>
                 <input
                   type="url"
                   value={siteContentForm.tiktokUrl}
@@ -326,21 +326,21 @@ export function AdminContentTab({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-inherit">
           <div className="flex items-center gap-2">
             <Sliders className="w-4 h-4 text-primary" />
-            <h4 className="font-display font-bold text-base">Kelola Keahlian &amp; Tech Stack</h4>
+            <h4 className="font-display font-bold text-base">Manage Skills &amp; Tech Stack</h4>
           </div>
-          <span className="text-xs font-mono text-neutral-400">Total: {siteContentForm.skills.length} Keahlian</span>
+          <span className="text-xs font-mono text-neutral-400">Total: {siteContentForm.skills.length} Skills</span>
         </div>
 
         <div className="p-4 rounded-xl border border-dashed border-primary/30 bg-primary/[0.02] space-y-3">
           <span className="text-xs font-mono font-bold text-primary flex items-center gap-1.5">
-            <Plus className="w-3.5 h-3.5" /> Tambah Keahlian Baru
+            <Plus className="w-3.5 h-3.5" /> Add New Skill
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <input
               type="text"
               value={newSkill.name}
               onChange={(e) => setNewSkill((prev) => ({ ...prev, name: e.target.value }))}
-              placeholder="Nama Skill"
+              placeholder="Skill Name"
               className={inputClass}
             />
 
@@ -360,7 +360,7 @@ export function AdminContentTab({
               type="text"
               value={newSkill.level}
               onChange={(e) => setNewSkill((prev) => ({ ...prev, level: e.target.value }))}
-              placeholder="Level (cth: 95%)"
+              placeholder="Level (e.g. 95%)"
               className={inputClass}
             />
 
@@ -377,7 +377,7 @@ export function AdminContentTab({
                 onClick={onAddSkill}
                 className="px-4 py-2 rounded-xl bg-primary hover:bg-tertiary font-mono text-xs font-bold transition-all cursor-pointer shrink-0"
               >
-                + Tambah
+                + Add
               </button>
             </div>
           </div>
@@ -411,7 +411,7 @@ export function AdminContentTab({
                 type="button"
                 onClick={() => onRemoveSkill(idx)}
                 className="p-1.5 rounded-lg text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer shrink-0"
-                title="Hapus Skill"
+                title="Delete Skill"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -428,22 +428,22 @@ export function AdminContentTab({
       >
         <div className="flex items-center gap-2 pb-2 border-b border-inherit">
           <Sparkles className="w-4 h-4 text-primary" />
-          <h4 className="font-display font-bold text-base">Konfigurasi Logo &amp; Efek Interaktif</h4>
+          <h4 className="font-display font-bold text-base">Logo Configuration &amp; Interactive Effects</h4>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
           <ul className="space-y-2 text-xs font-mono">
             <li className="flex items-center gap-2 text-emerald-500 font-semibold">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Scroll ke bawah: Logo otomatis menghilang halus.</span>
+              <span>Scroll down: Logo smoothly fades out.</span>
             </li>
             <li className="flex items-center gap-2 text-emerald-500 font-semibold">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Scroll ke atas: Logo otomatis meluncur muncul di tengah.</span>
+              <span>Scroll up: Logo slides back into the center.</span>
             </li>
             <li className="flex items-center gap-2 text-primary font-semibold">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Hover kursor: Logo berganti seketika dari logo.png ke logos.png.</span>
+              <span>Cursor hover: Logo transitions smoothly from logo.png to logos.png.</span>
             </li>
           </ul>
 
@@ -467,7 +467,7 @@ export function AdminContentTab({
               />
             </div>
             <span className="text-[11px] font-mono text-primary font-bold">
-              Arahkan kursor untuk preview transisi logo
+              Hover cursor to preview logo transition
             </span>
           </div>
         </div>
@@ -476,7 +476,7 @@ export function AdminContentTab({
       {/* Bottom Sticky Action Bar */}
       <div className="sticky bottom-4 z-20 p-4 rounded-2xl bg-neutral-900/90 dark:bg-black/90 backdrop-blur-md border border-white/10 flex items-center justify-between shadow-2xl">
         <span className="text-xs font-mono text-neutral-400 hidden sm:inline">
-          Tekan simpan agar perubahan tersinkron ke seluruh pengunjung.
+          Click save to sync changes to all visitors.
         </span>
         <div className="flex items-center gap-3 ml-auto">
           <button
@@ -484,7 +484,7 @@ export function AdminContentTab({
             onClick={onReset}
             className="px-4 py-2 rounded-xl text-xs font-mono font-bold text-neutral-400 hover:text-white cursor-pointer"
           >
-            Batal / Reset
+            Cancel / Reset
           </button>
           <button
             type="submit"
@@ -492,7 +492,7 @@ export function AdminContentTab({
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary hover:bg-tertiary font-mono text-xs font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
           >
             {savingContent ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-            <span>{savingContent ? 'Menyimpan...' : 'Simpan Semua Perubahan'}</span>
+            <span>{savingContent ? 'Saving...' : 'Save All Changes'}</span>
           </button>
         </div>
       </div>

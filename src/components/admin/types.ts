@@ -120,7 +120,7 @@ export async function adminApiAction(action: string, payload?: unknown) {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data?.error || 'Permintaan admin gagal diproses.');
+    throw new Error(data?.error || 'Failed to process admin request.');
   }
   return data;
 }

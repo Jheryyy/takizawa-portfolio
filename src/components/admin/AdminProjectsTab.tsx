@@ -24,9 +24,9 @@ export function AdminProjectsTab({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="font-display font-bold text-xl">Daftar Proyek Portofolio</h3>
+          <h3 className="font-display font-bold text-xl">Portfolio Projects</h3>
           <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-            Fitur CRUD lengkap: Tambah baru, Edit isi/gambar, Hapus proyek, dan langsung live di portofolio.
+            Full CRUD management: Create new, Edit details/images, Delete projects, and publish live to your portfolio.
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export function AdminProjectsTab({
           }`}
         >
           <Plus className="w-4 h-4" />
-          <span>Tambah Project Baru</span>
+          <span>Add New Project</span>
         </button>
       </div>
 
@@ -48,9 +48,9 @@ export function AdminProjectsTab({
           }`}
         >
           <FolderGit2 className="w-12 h-12 text-neutral-400 mx-auto" />
-          <h4 className="font-bold text-base">Belum Ada Proyek di Database Supabase</h4>
+          <h4 className="font-bold text-base">No Projects in Supabase Database Yet</h4>
           <p className={`text-xs max-w-md mx-auto ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-            Saat database kosong, website portofolio menggunakan data fallback bawaan. Tambahkan proyek nyata pertama Anda di sini.
+            When the database is empty, the portfolio website uses built-in fallback data. Add your first real project here.
           </p>
           <button
             onClick={onOpenCreate}
@@ -58,7 +58,7 @@ export function AdminProjectsTab({
               isDark ? 'bg-white text-black hover:bg-neutral-200' : 'bg-slate-900 text-white hover:bg-slate-800'
             }`}
           >
-            + Buat Proyek Pertama
+            + Create First Project
           </button>
         </div>
       ) : (
@@ -93,7 +93,7 @@ export function AdminProjectsTab({
 
                   {proj.image?.startsWith('/projects/') && (
                     <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-[9px] font-mono text-emerald-400 border border-emerald-500/30">
-                      Folder Lokal
+                      Local Folder
                     </span>
                   )}
                 </div>
@@ -138,7 +138,7 @@ export function AdminProjectsTab({
                         ? 'bg-white/10 hover:bg-white/20 text-white border-white/15'
                         : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300 shadow-sm'
                     }`}
-                    title="Edit Proyek"
+                    title="Edit Project"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     <span>Edit</span>
@@ -152,7 +152,7 @@ export function AdminProjectsTab({
                         ? 'bg-white/5 hover:bg-white/15 border-white/10 text-neutral-300 hover:text-white'
                         : 'bg-white hover:bg-slate-100 border-slate-300 text-slate-700'
                     }`}
-                    title="Lihat Detail di Web"
+                    title="View Live on Web"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                   </Link>
@@ -160,7 +160,7 @@ export function AdminProjectsTab({
                   <button
                     onClick={() => onDelete(proj.id, proj.title)}
                     className="p-1.5 rounded-lg border border-red-500/20 text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
-                    title="Hapus Proyek"
+                    title="Delete Project"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

@@ -131,8 +131,8 @@ export function Navbar() {
                     ? 'bg-white/5 border-white/15 text-white hover:border-primary/60'
                     : 'bg-white/90 border-neutral-200 text-black hover:border-primary/60 shadow-xs'
                 }`}
-                title="Kustomisasi Warna & Tema Web (Admin)"
-                aria-label="Kustomisasi Warna & Tema Web"
+                title="Customize Web Color & Theme (Admin)"
+                aria-label="Customize Web Color & Theme"
               >
                 <Palette className="w-4 h-4 text-primary" />
               </button>
@@ -221,8 +221,8 @@ export function Navbar() {
                     ? 'bg-white/5 border-white/15 text-white hover:border-primary/60'
                     : 'bg-white/90 border-neutral-200 text-black hover:border-primary/60 shadow-xs'
                 }`}
-                title="Kustomisasi Warna & Tema Web (Admin)"
-                aria-label="Kustomisasi Warna & Tema Web"
+                title="Customize Web Color & Theme (Admin)"
+                aria-label="Customize Web Color & Theme"
               >
                 <Palette className="w-4 h-4 text-primary" />
               </button>

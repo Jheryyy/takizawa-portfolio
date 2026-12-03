@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
       const sb = await verifySupabaseAccessToken(body.supabaseAccessToken.trim());
       if (!sb.valid || !sb.email) {
         return NextResponse.json(
-          { error: 'Akun Supabase tidak memiliki akses administrator.' },
+          { error: 'This Supabase account does not have administrator access.' },
           { status: 401 }
         );
       }
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            'Login username belum dikonfigurasi di server (.env.local: ADMIN_USERNAME & ADMIN_PASSWORD). Silakan masuk menggunakan Email akun Supabase Auth Anda.',
+            'Username login is not configured on the server (.env.local: ADMIN_USERNAME & ADMIN_PASSWORD). Please sign in using your Supabase Auth Email.',
         },
         { status: 401 }
       );
@@ -75,11 +75,11 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(
-      { error: 'Username/Email atau Password salah! Periksa kembali kredensial Anda.' },
+      { error: 'Invalid Username/Email or Password! Please check your credentials.' },
       { status: 401 }
     );
   } catch {
-    return NextResponse.json({ error: 'Format request login tidak valid.' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid login request format.' }, { status: 400 });
   }
 }
 

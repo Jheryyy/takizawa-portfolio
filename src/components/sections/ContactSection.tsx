@@ -109,7 +109,7 @@ export function ContactSection({ onNotifyToast }: ContactSectionProps) {
 
       if (error) {
         console.error('Supabase contacts insert error:', error.message);
-        onNotifyToast?.('Gagal mengirim pesan. Silakan coba lagi atau hubungi lewat email langsung.');
+        onNotifyToast?.('Failed to send message. Please try again or reach out via email directly.');
         return;
       }
 
@@ -119,10 +119,10 @@ export function ContactSection({ onNotifyToast }: ContactSectionProps) {
         subject: 'Frontend / Web Project',
         message: '',
       });
-      onNotifyToast?.('Pesan Anda berhasil dikirim ke Takizawa!');
+      onNotifyToast?.('Your message has been sent to Takizawa!');
     } catch (err) {
       console.error('Error submitting contact form:', err);
-      onNotifyToast?.('Terjadi gangguan jaringan saat mengirim pesan.');
+      onNotifyToast?.('A network error occurred while sending your message.');
     } finally {
       setSubmitting(false);
     }

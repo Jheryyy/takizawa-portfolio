@@ -52,7 +52,7 @@ export function AdminOverviewTab({
         >
           <div className="flex items-center justify-between">
             <span className={`text-xs uppercase font-mono tracking-wider font-bold ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-              Total Proyek
+              Total Projects
             </span>
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isDark ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800'}`}>
               <FolderGit2 className="w-4 h-4" />
@@ -60,7 +60,7 @@ export function AdminOverviewTab({
           </div>
           <div className="flex items-baseline justify-between">
             <span className="font-display text-3xl font-extrabold">{projects.length}</span>
-            <span className="text-xs font-medium underline">Kelola CRUD &rarr;</span>
+            <span className="text-xs font-medium underline">Manage CRUD &rarr;</span>
           </div>
         </div>
 
@@ -74,7 +74,7 @@ export function AdminOverviewTab({
         >
           <div className="flex items-center justify-between">
             <span className={`text-xs uppercase font-mono tracking-wider font-bold ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-              Pesan Kontak
+              Contact Messages
             </span>
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isDark ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800'}`}>
               <Mail className="w-4 h-4" />
@@ -82,7 +82,7 @@ export function AdminOverviewTab({
           </div>
           <div className="flex items-baseline justify-between">
             <span className="font-display text-3xl font-extrabold">{contacts.length}</span>
-            <span className="text-xs font-medium underline">Lihat Pesan &rarr;</span>
+            <span className="text-xs font-medium underline">View Messages &rarr;</span>
           </div>
         </div>
 
@@ -100,7 +100,7 @@ export function AdminOverviewTab({
           <div className="flex items-center justify-between">
             <span className="text-xs uppercase font-mono tracking-wider font-bold flex items-center gap-1.5 text-amber-500">
               <Clock className="w-3.5 h-3.5" />
-              Menunggu ACC
+              Pending Approval
             </span>
             <div className="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-500">
               <AlertCircle className="w-4 h-4" />
@@ -110,7 +110,7 @@ export function AdminOverviewTab({
             <span className="font-display text-3xl font-extrabold text-amber-500">
               {guestbookPending.length}
             </span>
-            <span className="text-xs text-amber-500 font-medium underline">Perlu Di-ACC &rarr;</span>
+            <span className="text-xs text-amber-500 font-medium underline">Needs Approval &rarr;</span>
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export function AdminOverviewTab({
           <div className="flex items-center justify-between">
             <span className="text-xs uppercase font-mono tracking-wider font-bold flex items-center gap-1.5 text-emerald-500">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              Guestbook Aktif
+              Active Guestbook
             </span>
             <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-500">
               <BookOpen className="w-4 h-4" />
@@ -138,7 +138,7 @@ export function AdminOverviewTab({
             <span className="font-display text-3xl font-extrabold text-emerald-500">
               {guestbookApproved.length}
             </span>
-            <span className="text-xs text-emerald-500 font-medium underline">Tampil di Web &rarr;</span>
+            <span className="text-xs text-emerald-500 font-medium underline">Live on Web &rarr;</span>
           </div>
         </div>
       </div>
@@ -153,7 +153,7 @@ export function AdminOverviewTab({
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
               <h3 className="font-display font-bold text-base">
-                Guestbook Menunggu ACC ({guestbookPending.length})
+                Guestbook Pending Approval ({guestbookPending.length})
               </h3>
             </div>
             <button
@@ -163,13 +163,13 @@ export function AdminOverviewTab({
               }}
               className="text-xs font-mono underline cursor-pointer"
             >
-              Buka Semua
+              Open All
             </button>
           </div>
 
           {guestbookPending.length === 0 ? (
             <div className="text-center py-8 text-neutral-400 text-sm">
-              Semua guestbook sudah di-ACC atau belum ada entri baru.
+              All guestbook entries are approved or no new entries yet.
             </div>
           ) : (
             <div className="space-y-3">
@@ -190,7 +190,7 @@ export function AdminOverviewTab({
                       className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-mono text-xs font-bold transition-all shadow-sm cursor-pointer"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>ACC</span>
+                      <span>Approve</span>
                     </button>
                   </div>
                   <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed">
@@ -211,17 +211,17 @@ export function AdminOverviewTab({
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
               <h3 className="font-display font-bold text-base">
-                Pesan Kontak Terbaru ({contacts.length})
+                Recent Contact Messages ({contacts.length})
               </h3>
             </div>
             <button onClick={() => onSelectTab('contacts')} className="text-xs font-mono underline cursor-pointer">
-              Lihat Semua
+              View All
             </button>
           </div>
 
           {contacts.length === 0 ? (
             <div className="text-center py-8 text-neutral-400 text-sm">
-              Belum ada pesan kontak masuk.
+              No incoming contact messages yet.
             </div>
           ) : (
             <div className="space-y-3">
@@ -254,7 +254,7 @@ export function AdminOverviewTab({
           <div className="flex items-center gap-2">
             <Database className="w-4 h-4 text-neutral-400" />
             <h4 className="font-mono text-xs uppercase tracking-wider font-bold">
-              Kebijakan Keamanan &amp; RLS Supabase (Recommended)
+              Supabase Security &amp; RLS Policies (Recommended)
             </h4>
           </div>
           <button
@@ -266,11 +266,11 @@ export function AdminOverviewTab({
             }`}
           >
             {copiedSql ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedSql ? 'Tersalin ke Clipboard!' : 'Salin Skrip SQL RLS Aman'}</span>
+            <span>{copiedSql ? 'Copied to Clipboard!' : 'Copy Secure RLS SQL Script'}</span>
           </button>
         </div>
         <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-          Skrip SQL ini membatasi akses tulis <code>projects</code>, baca/hapus <code>contacts</code>, moderasi <code>guestbook</code>, dan update <code>site_content</code> hanya untuk user <code>authenticated</code> (atau via server <code>SUPABASE_SERVICE_ROLE_KEY</code>).
+          This SQL script restricts write access on <code>projects</code>, read/delete on <code>contacts</code>, moderation on <code>guestbook</code>, and updates on <code>site_content</code> to <code>authenticated</code> users only (or via server <code>SUPABASE_SERVICE_ROLE_KEY</code>).
         </p>
       </div>
     </div>

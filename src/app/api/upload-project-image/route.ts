@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
     const auth = await verifyAdminRequest(req);
     if (!auth.authorized) {
       return NextResponse.json(
-        { error: 'Akses ditolak: Anda harus login ke Dashboard Admin untuk mengunggah gambar' },
+        { error: 'Access denied: You must log in to the Admin Dashboard to upload images.' },
         { status: 401 }
       );
     }
@@ -58,12 +58,12 @@ export async function POST(req: NextRequest) {
     const file = formData.get('file') as File | null;
 
     if (!file) {
-      return NextResponse.json({ error: 'Tidak ada file yang dipilih' }, { status: 400 });
+      return NextResponse.json({ error: 'No file selected' }, { status: 400 });
     }
 
     // 2. Enforce 5MB max file size
     if (file.size > 5 * 1024 * 1024) {
-      return NextResponse.json({ error: 'Ukuran file terlalu besar (maksimal 5MB)' }, { status: 400 });
+      return NextResponse.json({ error: 'File size too large (maximum 5MB)' }, { status: 400 });
     }
 
     // 3. Strictly validate extension and MIME type (blocks SVG/HTML/JS uploads)
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
 
     if (!ALLOWED_EXTENSIONS.has(originalExt) || !ALLOWED_MIME_TYPES.has(mimeType)) {
       return NextResponse.json(
-        { error: 'Format file tidak didukung. Gunakan PNG, JPG, WEBP, AVIF, atau GIF.' },
+        { error: 'Unsupported file format. Use PNG, JPG, WEBP, AVIF, or GIF.' },
         { status: 400 }
       );
     }
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
 
     if (!hasValidImageSignature(buffer, originalExt)) {
       return NextResponse.json(
-        { error: 'Isi file tidak valid atau tidak sesuai dengan format gambar yang dipilih.' },
+        { error: 'Invalid file contents or does not match the selected image format.' },
         { status: 400 }
       );
     }
@@ -161,6 +161,6 @@ export async function POST(req: NextRequest) {
     }
   } catch (err: any) {
     console.error('Upload project image error:', err);
-    return NextResponse.json({ error: err.message || 'Gagal mengunggah gambar' }, { status: 500 });
+    return NextResponse.json({ error: err.message || 'Failed to upload image' }, { status: 500 });
   }
 }

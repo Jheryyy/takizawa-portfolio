@@ -5,7 +5,7 @@ export async function POST(req: NextRequest) {
   const auth = await verifyAdminRequest(req);
   if (!auth.authorized) {
     return NextResponse.json(
-      { error: 'Akses ditolak: Anda harus login sebagai Admin.' },
+      { error: 'Access denied: You must log in as Admin.' },
       { status: 401 }
     );
   }
@@ -67,12 +67,12 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(
-      { error: scError.message || 'Gagal menyimpan tema ke Supabase.' },
+      { error: scError.message || 'Failed to save theme to Supabase.' },
       { status: 500 }
     );
   } catch (err: any) {
     return NextResponse.json(
-      { error: err?.message || 'Gagal memproses konfigurasi tema.' },
+      { error: err?.message || 'Failed to process theme configuration.' },
       { status: 500 }
     );
   }

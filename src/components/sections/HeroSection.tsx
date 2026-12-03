@@ -17,22 +17,7 @@ let hasPlayedHeroIntro = false;
 
 export function HeroSection({ onSelectCategory: _onSelectCategory }: HeroSectionProps) {
   const [siteContent, setSiteContent] = useState(defaultSiteContent);
-  const [wibTime, setWibTime] = useState<string | null>(null);
   const heroContainerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const formatter = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Jakarta',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    });
-    const updateClock = () => setWibTime(formatter.format(new Date()));
-    updateClock();
-    const timer = window.setInterval(updateClock, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     setSiteContent(getStoredSiteContent());
@@ -228,21 +213,6 @@ export function HeroSection({ onSelectCategory: _onSelectCategory }: HeroSection
                 <span className="block w-full h-3 bg-primary animate-bounce" />
               </div>
             </a>
-          </div>
-
-          {/* Bottom Editorial Telemetry Bar */}
-          <div className="hero-meta mt-10 sm:mt-12 pt-4 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
-            <span className="inline-flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80 animate-pulse" aria-hidden="true" />
-              <span>DEPOK, ID</span>
-              <span aria-hidden="true" className="text-neutral-400 dark:text-neutral-600">&bull;</span>
-              <span className="tabular-nums text-neutral-700 dark:text-neutral-200">
-                {wibTime ?? '--:--:--'} WIB
-              </span>
-            </span>
-            <span className="text-neutral-400 dark:text-neutral-500 text-center sm:text-right">
-              NEXT.JS 15 &bull; REACT 19 &bull; FIGMA &bull; TYPESCRIPT
-            </span>
           </div>
         </div>
       </div>

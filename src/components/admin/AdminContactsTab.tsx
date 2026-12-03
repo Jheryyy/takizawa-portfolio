@@ -14,9 +14,9 @@ export function AdminContactsTab({ isDark, contacts, onDeleteContact }: AdminCon
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="font-display font-bold text-xl">Pesan Kontak Masuk</h3>
+        <h3 className="font-display font-bold text-xl">Incoming Contact Messages</h3>
         <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-          Pesan yang dikirimkan oleh klien / visitor melalui formulir kontak di website portofolio.
+          Messages sent by clients or visitors through the portfolio contact form.
         </p>
       </div>
 
@@ -26,7 +26,7 @@ export function AdminContactsTab({ isDark, contacts, onDeleteContact }: AdminCon
             isDark ? 'bg-white/[0.02] border-white/10' : 'bg-white border-slate-200'
           }`}
         >
-          Belum ada pesan kontak yang tersimpan.
+          No contact messages saved yet.
         </div>
       ) : (
         <div className="space-y-4">
@@ -52,7 +52,7 @@ export function AdminContactsTab({ isDark, contacts, onDeleteContact }: AdminCon
 
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono text-neutral-400">
-                    {new Date(c.created_at).toLocaleString('id-ID', {
+                    {new Date(c.created_at).toLocaleString('en-US', {
                       day: 'numeric',
                       month: 'short',
                       year: 'numeric',
@@ -61,7 +61,7 @@ export function AdminContactsTab({ isDark, contacts, onDeleteContact }: AdminCon
                     })}
                   </span>
                   <a
-                    href={`mailto:${c.email}?subject=Re: ${encodeURIComponent(c.subject || 'Takizawa Portfolio')}&body=Halo ${encodeURIComponent(c.name)},%0D%0A%0D%0ATerima kasih telah menghubungi saya.`}
+                    href={`mailto:${c.email}?subject=Re: ${encodeURIComponent(c.subject || 'Takizawa Portfolio')}&body=Hello ${encodeURIComponent(c.name)},%0D%0A%0D%0AThank you for reaching out.`}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-xs transition-colors ${
                       isDark
                         ? 'bg-white/10 hover:bg-white/20 border-white/15 text-white'
@@ -69,12 +69,12 @@ export function AdminContactsTab({ isDark, contacts, onDeleteContact }: AdminCon
                     }`}
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>Balas</span>
+                    <span>Reply</span>
                   </a>
                   <button
                     onClick={() => onDeleteContact(c.id)}
                     className="p-1.5 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
-                    title="Hapus Pesan"
+                    title="Delete Message"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

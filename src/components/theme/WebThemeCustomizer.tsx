@@ -143,8 +143,8 @@ export function WebThemeCustomizer() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-label="Kustomisasi Tema & Warna Website (Admin)"
-        title="Buka Pengatur Warna & Tema Web (Mode Admin)"
+        aria-label="Customize Website Theme & Colors (Admin)"
+        title="Open Web Color & Theme Customizer (Admin Mode)"
         className="fixed bottom-6 left-6 z-40 flex items-center justify-center w-12 h-12 rounded-full bg-white/90 dark:bg-[#0E0E12]/90 backdrop-blur-xl border border-neutral-300/80 dark:border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.6)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer group select-none"
         style={{
           boxShadow: isOpen ? `0 0 24px ${primaryColor}60` : undefined,
@@ -202,7 +202,7 @@ export function WebThemeCustomizer() {
                     <span>Admin Studio • Live Sync</span>
                   </div>
                   <h3 className="font-display font-extrabold text-base leading-tight">
-                    Kustomisasi Tema Web
+                    Web Theme Customizer
                   </h3>
                 </div>
               </div>
@@ -213,7 +213,7 @@ export function WebThemeCustomizer() {
                 className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                   isDark ? 'hover:bg-white/10 text-neutral-400 hover:text-white' : 'hover:bg-slate-100 text-slate-500'
                 }`}
-                title="Tutup Panel"
+                title="Close Panel"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -331,7 +331,7 @@ export function WebThemeCustomizer() {
             <div className="space-y-1.5 relative z-10">
               <div className="flex items-center justify-between text-[11px] font-mono">
                 <span className={`font-semibold uppercase tracking-wider ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-                  Palet Warna Aksen (9 Pilihan)
+                  Accent Color Palette (9 Presets)
                 </span>
                 <span className="text-primary font-bold">
                   {activePreset?.name || 'Custom Color'}
@@ -380,7 +380,7 @@ export function WebThemeCustomizer() {
                     value={primaryColor}
                     onChange={(e) => handleCustomHexChange(e.target.value)}
                     className="w-9 h-9 rounded-xl cursor-pointer bg-transparent opacity-0 absolute inset-0 z-10"
-                    title="Pilih warna kustom dengan color wheel"
+                    title="Pick a custom color with the color wheel"
                   />
                   <div
                     className="w-9 h-9 rounded-xl border-2 border-white/20 shadow-md flex items-center justify-center transition-transform group-hover:scale-105"
@@ -411,10 +411,10 @@ export function WebThemeCustomizer() {
                   className={`px-3 py-2 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     isDark ? 'border-white/10 hover:bg-white/10 text-neutral-300' : 'border-slate-300 hover:bg-slate-100 text-slate-700'
                   }`}
-                  title="Salin kode HEX"
+                  title="Copy HEX code"
                 >
                   <Copy className="w-3.5 h-3.5" />
-                  <span>{copyNotice ? 'Tersalin!' : 'Copy'}</span>
+                  <span>{copyNotice ? 'Copied!' : 'Copy'}</span>
                 </button>
               </div>
             </div>
@@ -427,7 +427,7 @@ export function WebThemeCustomizer() {
               style={{ backgroundColor: primaryColor }}
             >
               <Globe className="w-3.5 h-3.5" />
-              <span>Simpan &amp; Publikasikan ke Semua Pengunjung</span>
+              <span>Save &amp; Publish to All Visitors</span>
             </button>
 
             {/* Footer Row: Reset button & Active preview chip */}

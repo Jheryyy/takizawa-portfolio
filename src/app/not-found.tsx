@@ -22,10 +22,10 @@ export default function NotFound() {
             4<span className="text-primary">0</span>4
           </h1>
           <h2 className="font-display font-bold text-xl sm:text-2xl text-neutral-900 dark:text-white">
-            Halaman Tidak Ditemukan
+            Page Not Found
           </h2>
           <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-md mx-auto">
-            URL yang kamu tuju mungkin sudah dipindahkan, dihapus, atau tidak tersedia. Kamu bisa langsung menjelajahi halaman utama di bawah ini.
+            The URL you are looking for may have been moved, removed, or is no longer available. You can explore the main pages below.
           </p>
         </div>
 

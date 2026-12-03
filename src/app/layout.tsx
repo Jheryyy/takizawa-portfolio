@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     template: '%s | Jheryco Takizawa Natal Kristiawan',
   },
   description:
-    'Portofolio resmi Jheryco Takizawa Natal Kristiawan (Jheryco Takizawa / Jheryco). Frontend Developer dan UI/UX Architect yang berspesialisasi dalam Next.js 15, React 19, TypeScript, Tailwind CSS, dan desain antarmuka modern.',
+    'Official portfolio of Jheryco Takizawa Natal Kristiawan (Jheryco Takizawa / Jheryco). Frontend Developer and UI/UX Architect specializing in Next.js 15, React 19, TypeScript, Tailwind CSS, and modern interface design.',
   keywords: [
     'Jheryco Takizawa Natal Kristiawan',
     'jheryco takizawa natal kristiawan',
@@ -85,18 +85,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Jheryco Takizawa Natal Kristiawan — Frontend Developer & UI/UX Architect',
     description:
-      'Portofolio resmi Jheryco Takizawa Natal Kristiawan (Jheryco Takizawa / Jheryco). Eksplorasi selected works, prototipe interaktif, design system, dan case study teknis.',
+      'Official portfolio of Jheryco Takizawa Natal Kristiawan (Jheryco Takizawa / Jheryco). Explore selected works, interactive prototypes, design systems, and technical case studies.',
     url: siteUrl,
     siteName: 'Jheryco Takizawa Natal Kristiawan Portfolio',
-    locale: 'id_ID',
-    alternateLocale: ['en_US'],
+    locale: 'en_US',
     type: 'profile',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Jheryco Takizawa Natal Kristiawan — Frontend Developer & UI/UX Architect',
     description:
-      'Portofolio resmi Jheryco Takizawa Natal Kristiawan (Jheryco Takizawa / Jheryco).',
+      'Official portfolio of Jheryco Takizawa Natal Kristiawan (Jheryco Takizawa / Jheryco).',
     creator: '@abcdefghijherr',
   },
   robots: {
@@ -167,7 +166,7 @@ const jsonLd = {
         'WebGL & 3D Web',
       ],
       description:
-        'Jheryco Takizawa Natal Kristiawan (Jheryco Takizawa / Jheryco) adalah seorang Frontend Developer dan UI/UX Architect yang berfokus pada pengembangan aplikasi web modern, Next.js 15, React 19, dan desain antarmuka berkualitas tinggi.',
+        'Jheryco Takizawa Natal Kristiawan (Jheryco Takizawa / Jheryco) is a Frontend Developer and UI/UX Architect focused on building modern web applications with Next.js 15, React 19, and high-craft interface design.',
     },
     {
       '@type': 'WebSite',
@@ -183,7 +182,7 @@ const jsonLd = {
       publisher: {
         '@id': `${siteUrl}/#person`,
       },
-      inLanguage: ['id', 'en'],
+      inLanguage: ['en'],
     },
     {
       '@type': 'ProfilePage',

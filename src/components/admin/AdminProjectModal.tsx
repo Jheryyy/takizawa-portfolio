@@ -68,12 +68,12 @@ export function AdminProjectModal({
             </div>
             <div>
               <h3 className="font-display font-bold text-lg">
-                {editingProjectId ? `Edit Proyek: ${projectForm.title || 'Tanpa Judul'}` : 'Tambah Project Baru'}
+                {editingProjectId ? `Edit Project: ${projectForm.title || 'Untitled'}` : 'Add New Project'}
               </h3>
               <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
                 {editingProjectId
-                  ? 'Perbarui informasi dan gambar proyek ini langsung di Supabase.'
-                  : 'Isi detail proyek untuk menambahkannya ke portofolio.'}
+                  ? 'Update project details and cover image directly in Supabase.'
+                  : 'Fill in the project details to add it to your portfolio.'}
               </p>
             </div>
           </div>
@@ -89,19 +89,19 @@ export function AdminProjectModal({
         <form onSubmit={onSaveProject} className="space-y-4 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-bold mb-1">Judul Proyek *</label>
+              <label className="block font-bold mb-1">Project Title *</label>
               <input
                 type="text"
                 required
                 value={projectForm.title}
                 onChange={(e) => setProjectForm({ ...projectForm, title: e.target.value })}
-                placeholder="Contoh: Takizawa SaaS Platform"
+                placeholder="e.g. Takizawa SaaS Platform"
                 className={inputClass}
               />
             </div>
 
             <div>
-              <label className="block font-bold mb-1">Kategori *</label>
+              <label className="block font-bold mb-1">Category *</label>
               <select
                 value={projectForm.category}
                 onChange={(e) => setProjectForm({ ...projectForm, category: e.target.value as ProjectCategory })}
@@ -117,20 +117,20 @@ export function AdminProjectModal({
           </div>
 
           <div>
-            <label className="block font-bold mb-1">Deskripsi Singkat *</label>
+            <label className="block font-bold mb-1">Short Description *</label>
             <textarea
               rows={2}
               required
               value={projectForm.short_desc}
               onChange={(e) => setProjectForm({ ...projectForm, short_desc: e.target.value })}
-              placeholder="Ringkasan 1-2 kalimat tentang proyek ini..."
+              placeholder="1-2 sentence summary about this project..."
               className={`${inputClass} resize-none`}
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block font-bold mb-1">Peran / Role</label>
+              <label className="block font-bold mb-1">Role</label>
               <input
                 type="text"
                 value={projectForm.role}
@@ -139,7 +139,7 @@ export function AdminProjectModal({
               />
             </div>
             <div>
-              <label className="block font-bold mb-1">Waktu / Timeline</label>
+              <label className="block font-bold mb-1">Timeline</label>
               <input
                 type="text"
                 value={projectForm.timeline}
@@ -148,7 +148,7 @@ export function AdminProjectModal({
               />
             </div>
             <div>
-              <label className="block font-bold mb-1">Hasil / Metric</label>
+              <label className="block font-bold mb-1">Outcome / Metric</label>
               <input
                 type="text"
                 value={projectForm.outcome}
@@ -163,7 +163,7 @@ export function AdminProjectModal({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <label className="font-bold flex items-center gap-1.5 text-xs">
                 <FolderOpen className="w-4 h-4" />
-                <span>Gambar Cover Proyek *</span>
+                <span>Project Cover Image *</span>
               </label>
 
               <div
@@ -190,9 +190,9 @@ export function AdminProjectModal({
                     }`}
                   >
                     {mode === 'upload'
-                      ? 'Upload Komputer'
+                      ? 'Upload File'
                       : mode === 'folder'
-                      ? 'Folder public/projects'
+                      ? 'public/projects Folder'
                       : 'Input URL'}
                   </button>
                 ))}
@@ -219,7 +219,7 @@ export function AdminProjectModal({
                   {isUploadingImage ? (
                     <div className="flex flex-col items-center gap-2 py-2">
                       <div className="w-7 h-7 border-2 border-t-transparent rounded-full animate-spin border-neutral-400" />
-                      <span className="font-mono text-xs">Mengunggah gambar...</span>
+                      <span className="font-mono text-xs">Uploading image...</span>
                     </div>
                   ) : (
                     <>
@@ -230,7 +230,7 @@ export function AdminProjectModal({
                       >
                         <Upload className="w-5 h-5" />
                       </div>
-                      <p className="font-bold text-xs">Klik untuk memilih gambar (PNG, JPG, WEBP, AVIF, GIF • max 5MB)</p>
+                      <p className="font-bold text-xs">Click to select an image (PNG, JPG, WEBP, AVIF, GIF • max 5MB)</p>
                     </>
                   )}
                 </div>
@@ -244,7 +244,7 @@ export function AdminProjectModal({
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-mono">
-                  <span>Daftar gambar di public/projects/</span>
+                  <span>Images in public/projects/</span>
                   <button
                     type="button"
                     onClick={onFetchFolderImages}
@@ -256,10 +256,10 @@ export function AdminProjectModal({
                 </div>
 
                 {loadingFolderImages ? (
-                  <div className="p-6 text-center text-neutral-400 font-mono text-xs">Memuat isi folder...</div>
+                  <div className="p-6 text-center text-neutral-400 font-mono text-xs">Loading folder contents...</div>
                 ) : folderImages.length === 0 ? (
                   <div className="p-6 text-center text-neutral-400 text-xs">
-                    Belum ada gambar di <code>public/projects/</code>.
+                    No images in <code>public/projects/</code> yet.
                   </div>
                 ) : (
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-h-48 overflow-y-auto pr-1">
@@ -298,7 +298,7 @@ export function AdminProjectModal({
                   required
                   value={projectForm.image}
                   onChange={(e) => setProjectForm({ ...projectForm, image: e.target.value })}
-                  placeholder="/projects/nama-gambar.webp atau https://..."
+                  placeholder="/projects/image-name.webp or https://..."
                   className={inputClass}
                 />
               </div>
@@ -326,7 +326,7 @@ export function AdminProjectModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold mb-1">Teknologi / Tags (pisahkan koma)</label>
+              <label className="block font-bold mb-1">Technologies / Tags (comma-separated)</label>
               <input
                 type="text"
                 value={projectForm.tech}
@@ -356,7 +356,7 @@ export function AdminProjectModal({
                 rows={2}
                 value={projectForm.problem}
                 onChange={(e) => setProjectForm({ ...projectForm, problem: e.target.value })}
-                placeholder="Tantangan utama proyek..."
+                placeholder="Main project challenge..."
                 className={`${inputClass} resize-none`}
               />
             </div>
@@ -366,7 +366,7 @@ export function AdminProjectModal({
                 rows={2}
                 value={projectForm.design}
                 onChange={(e) => setProjectForm({ ...projectForm, design: e.target.value })}
-                placeholder="Pendekatan UI/UX..."
+                placeholder="UI/UX approach..."
                 className={`${inputClass} resize-none`}
               />
             </div>
@@ -376,7 +376,7 @@ export function AdminProjectModal({
                 rows={2}
                 value={projectForm.code}
                 onChange={(e) => setProjectForm({ ...projectForm, code: e.target.value })}
-                placeholder="Detail arsitektur kode..."
+                placeholder="Code architecture details..."
                 className={`${inputClass} resize-none`}
               />
             </div>
@@ -392,7 +392,7 @@ export function AdminProjectModal({
                   : 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700'
               }`}
             >
-              Batal
+              Cancel
             </button>
             <button
               type="submit"
@@ -402,10 +402,10 @@ export function AdminProjectModal({
               }`}
             >
               {submittingProject
-                ? 'Menyimpan...'
+                ? 'Saving...'
                 : editingProjectId
-                ? 'Perbarui Proyek'
-                : 'Simpan Project ke Supabase'}
+                ? 'Update Project'
+                : 'Save Project to Supabase'}
             </button>
           </div>
         </form>

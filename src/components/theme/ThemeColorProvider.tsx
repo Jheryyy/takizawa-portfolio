@@ -198,7 +198,7 @@ export function ThemeColorProvider({ children }: { children: React.ReactNode }) 
     async (hex: string, newPresetId?: string) => {
       const authorized = await checkAdminSession();
       if (!authorized) {
-        console.warn('Perubahan tema hanya dapat dilakukan oleh Administrator setelah login.');
+        console.warn('Theme changes can only be performed by an authenticated Administrator.');
         return;
       }
 
@@ -251,7 +251,7 @@ export function ThemeColorProvider({ children }: { children: React.ReactNode }) 
     async (style: 'solid' | 'glass') => {
       const authorized = await checkAdminSession();
       if (!authorized) {
-        console.warn('Perubahan tema hanya dapat dilakukan oleh Administrator setelah login.');
+        console.warn('Theme changes can only be performed by an authenticated Administrator.');
         return;
       }
 

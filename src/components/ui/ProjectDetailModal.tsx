@@ -101,7 +101,7 @@ export function ProjectDetailModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup Detail Proyek"
+            aria-label="Close Project Details"
             className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer hover:scale-110 active:scale-95 shadow-md"
           >
             <X className="w-4 h-4" />
@@ -113,7 +113,7 @@ export function ProjectDetailModal({
               <button
                 type="button"
                 onClick={onPrev}
-                aria-label="Proyek sebelumnya"
+                aria-label="Previous project"
                 className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-sm"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ export function ProjectDetailModal({
               <button
                 type="button"
                 onClick={onNext}
-                aria-label="Proyek selanjutnya"
+                aria-label="Next project"
                 className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-sm"
               >
                 <ArrowRight className="w-3.5 h-3.5" />

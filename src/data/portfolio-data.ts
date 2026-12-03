@@ -288,12 +288,12 @@ export const saveStoredSiteContent = async (content: SiteContent): Promise<{ ok:
 
     if (!res.ok) {
       const errBody = await res.json().catch(() => ({}));
-      return { ok: false, error: errBody?.error || 'Gagal menyimpan ke database' };
+      return { ok: false, error: errBody?.error || 'Failed to save to database' };
     }
 
     return { ok: true };
   } catch (err: any) {
     console.error('Failed to save site content:', err);
-    return { ok: false, error: err?.message || 'Gagal menyimpan konten' };
+    return { ok: false, error: err?.message || 'Failed to save content' };
   }
 };

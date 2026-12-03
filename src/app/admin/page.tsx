@@ -196,31 +196,29 @@ export default function AdminDashboardPage() {
           password: trimmedPw,
         });
 
-        if (authErr || !authData?.session?.access_token) {
-          setAuthError(authErr?.message || 'Email atau Password Supabase salah.');
+        if (!authErr && authData?.session?.access_token) {
+          const res = await fetch('/api/admin/auth', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              supabaseAccessToken: authData.session.access_token,
+              rememberMe,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setAuthError(data?.error || 'Account does not have admin authorization.');
+            return;
+          }
+
+          setIsAuthenticated(true);
+          setAdminSubject(data.subject || trimmedUser);
+          window.dispatchEvent(new CustomEvent('admin-auth-updated'));
+          showNotice('Login successful! Verified server session active.');
           return;
         }
-
-        const res = await fetch('/api/admin/auth', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            supabaseAccessToken: authData.session.access_token,
-            rememberMe,
-          }),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          setAuthError(data?.error || 'Akun tidak memiliki otorisasi admin.');
-          return;
-        }
-
-        setIsAuthenticated(true);
-        setAdminSubject(data.subject || trimmedUser);
-        window.dispatchEvent(new CustomEvent('admin-auth-updated'));
-        showNotice('Login berhasil! Sesi server terverifikasi aktif.');
-        return;
+        // Fallback to server-side admin credentials (.env.local) if Supabase Auth fails
       }
 
       // Username/password verified strictly on server via env vars
@@ -237,16 +235,16 @@ export default function AdminDashboardPage() {
 
       const data = await res.json();
       if (!res.ok || !data?.authenticated) {
-        setAuthError(data?.error || 'Username/Email atau Password salah.');
+        setAuthError(data?.error || 'Invalid Username/Email or Password.');
         return;
       }
 
       setIsAuthenticated(true);
       setAdminSubject(data.subject || trimmedUser);
       window.dispatchEvent(new CustomEvent('admin-auth-updated'));
-      showNotice('Selamat datang kembali! Akses Dashboard diberikan.');
+      showNotice('Welcome back! Dashboard access granted.');
     } catch (err: any) {
-      setAuthError(err?.message || 'Terjadi kesalahan saat verifikasi login.');
+      setAuthError(err?.message || 'An error occurred while verifying login.');
     } finally {
       setIsLoggingIn(false);
     }
@@ -263,7 +261,7 @@ export default function AdminDashboardPage() {
     setLoginPassword('');
     setAuthError(null);
     window.dispatchEvent(new CustomEvent('admin-auth-updated'));
-    showNotice('Anda telah berhasil keluar dari Dashboard.');
+    showNotice('You have successfully signed out of the Dashboard.');
   };
 
   const refreshAllData = useCallback(async () => {
@@ -367,7 +365,7 @@ export default function AdminDashboardPage() {
     } catch {
       // Ignored
     }
-    showNotice(mode === 'dark' ? 'Berpindah ke Dark Mode' : 'Berpindah ke Light Mode');
+    showNotice(mode === 'dark' ? 'Switched to Dark Mode' : 'Switched to Light Mode');
   };
 
   const handleToggleThemeStyle = async (style: 'solid' | 'glass') => {
@@ -439,8 +437,8 @@ export default function AdminDashboardPage() {
 
       showNotice(
         synced
-          ? `Tema & warna (${selectedThemeColor}) berhasil disimpan dan live ke semua pengunjung!`
-          : 'Tema diterapkan secara lokal (cek koneksi/RLS Supabase untuk sync global).'
+          ? `Theme & color (${selectedThemeColor}) saved and live for all visitors!`
+          : 'Theme applied locally (check Supabase connection/RLS for global sync).'
       );
     } finally {
       setIsSavingThemeColor(false);
@@ -469,7 +467,7 @@ export default function AdminDashboardPage() {
       colorPresetId: def.id,
       themeStyle,
     });
-    showNotice(`Berhasil reset warna ke Signature Orange (${def.primary}).`);
+    showNotice(`Reset color to Signature Orange (${def.primary}).`);
   };
 
   const fetchFolderImages = useCallback(async () => {
@@ -505,13 +503,13 @@ export default function AdminDashboardPage() {
       const data = await res.json();
       if (data.success && data.url) {
         setProjectForm((prev) => ({ ...prev, image: data.url }));
-        showNotice(`Gambar berhasil diunggah (${data.filename})!`);
+        showNotice(`Image uploaded successfully (${data.filename})!`);
         fetchFolderImages();
       } else {
-        showNotice(data.error || 'Gagal mengunggah gambar');
+        showNotice(data.error || 'Failed to upload image');
       }
     } catch {
-      showNotice('Terjadi kesalahan saat mengunggah gambar');
+      showNotice('An error occurred while uploading the image');
     } finally {
       setIsUploadingImage(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -578,7 +576,7 @@ export default function AdminDashboardPage() {
         };
 
         await adminApiAction('update_project', { id: editingProjectId, fields });
-        showNotice(`Proyek "${projectForm.title}" berhasil diperbarui!`);
+        showNotice(`Project "${projectForm.title}" updated successfully!`);
       } else {
         const nextIndex = String(projects.length + 1).padStart(2, '0');
         const record: ProjectRecord = {
@@ -599,58 +597,58 @@ export default function AdminDashboardPage() {
         };
 
         await adminApiAction('create_project', record);
-        showNotice('Proyek baru berhasil ditambahkan dan langsung aktif!');
+        showNotice('New project added and now live!');
       }
 
       setIsProjectModalOpen(false);
       setEditingProjectId(null);
       refreshAllData();
     } catch (err: any) {
-      showNotice(`Gagal menyimpan proyek: ${err?.message || 'Error'}`);
+      showNotice(`Failed to save project: ${err?.message || 'Error'}`);
     } finally {
       setSubmittingProject(false);
     }
   };
 
   const handleDeleteProject = async (id: string, title?: string) => {
-    if (!confirm(`Yakin ingin menghapus proyek ${title ? `"${title}"` : 'ini'}?`)) return;
+    if (!confirm(`Are you sure you want to delete ${title ? `"${title}"` : 'this project'}?`)) return;
     try {
       await adminApiAction('delete_project', { id });
       setProjects((prev) => prev.filter((p) => p.id !== id));
-      showNotice('Proyek berhasil dihapus dari database.');
+      showNotice('Project deleted from database.');
     } catch (err: any) {
-      showNotice(`Gagal menghapus: ${err?.message || 'Error'}`);
+      showNotice(`Failed to delete: ${err?.message || 'Error'}`);
     }
   };
 
   const handleApproveGuestbook = async (id: string) => {
     try {
       await adminApiAction('approve_guestbook', { id, approved: true });
-      showNotice('Guestbook berhasil di-ACC! Sekarang tampil di website.');
+      showNotice('Guestbook entry approved! Now live on the website.');
       refreshAllData();
     } catch (err: any) {
-      showNotice(`Gagal ACC: ${err?.message || 'Error'}`);
+      showNotice(`Failed to approve: ${err?.message || 'Error'}`);
     }
   };
 
   const handleRevokeGuestbook = async (id: string) => {
     try {
       await adminApiAction('approve_guestbook', { id, approved: false });
-      showNotice('Status guestbook dikembalikan ke Pending.');
+      showNotice('Guestbook status reverted to Pending.');
       refreshAllData();
     } catch (err: any) {
-      showNotice(`Gagal mengubah status: ${err?.message || 'Error'}`);
+      showNotice(`Failed to update status: ${err?.message || 'Error'}`);
     }
   };
 
   const handleDeleteGuestbook = async (id: string) => {
-    if (!confirm('Hapus pesan guestbook ini secara permanen?')) return;
+    if (!confirm('Permanently delete this guestbook message?')) return;
     try {
       await adminApiAction('delete_guestbook', { id });
-      showNotice('Pesan guestbook berhasil dihapus.');
+      showNotice('Guestbook message deleted.');
       refreshAllData();
     } catch (err: any) {
-      showNotice(`Gagal menghapus pesan: ${err?.message || 'Error'}`);
+      showNotice(`Failed to delete message: ${err?.message || 'Error'}`);
     }
   };
 
@@ -661,23 +659,23 @@ export default function AdminDashboardPage() {
       await adminApiAction('admin_reply_guestbook', { parentId, message: adminReplyText.trim() });
       setAdminReplyText('');
       setActiveReplyBoxId(null);
-      showNotice('Balasan Admin berhasil dikirim dengan tag [ADMIN]!');
+      showNotice('Admin reply sent with [ADMIN] badge!');
       refreshAllData();
     } catch (err: any) {
-      showNotice(`Gagal mengirim balasan: ${err?.message || 'Error'}`);
+      showNotice(`Failed to send reply: ${err?.message || 'Error'}`);
     } finally {
       setIsSubmittingAdminReply(false);
     }
   };
 
   const handleDeleteContact = async (id: string) => {
-    if (!confirm('Hapus pesan kontak ini?')) return;
+    if (!confirm('Delete this contact message?')) return;
     try {
       await adminApiAction('delete_contact', { id });
-      showNotice('Pesan kontak berhasil dihapus.');
+      showNotice('Contact message deleted.');
       refreshAllData();
     } catch (err: any) {
-      showNotice(`Gagal menghapus kontak: ${err?.message || 'Error'}`);
+      showNotice(`Failed to delete contact: ${err?.message || 'Error'}`);
     }
   };
 
@@ -688,8 +686,8 @@ export default function AdminDashboardPage() {
       const res = await saveStoredSiteContent(siteContentForm);
       showNotice(
         res.ok
-          ? 'Konten portofolio, bio, dan keahlian berhasil disimpan ke Supabase!'
-          : `Tersimpan lokal (${res.error || 'cek konfigurasi RLS site_content'})`
+          ? 'Portfolio content, bio, and skills saved to Supabase!'
+          : `Saved locally (${res.error || 'check site_content RLS configuration'})`
       );
     } finally {
       setSavingContent(false);
@@ -697,10 +695,10 @@ export default function AdminDashboardPage() {
   };
 
   const handleResetSiteContent = async () => {
-    if (!confirm('Kembalikan seluruh isi bio, filosofi, dan keahlian ke bawaan awal?')) return;
+    if (!confirm('Reset all bio, philosophy, and skills to default values?')) return;
     setSiteContentForm(defaultSiteContent);
     await saveStoredSiteContent(defaultSiteContent);
-    showNotice('Konten berhasil di-reset ke nilai default.');
+    showNotice('Content reset to default values.');
   };
 
   const copySqlSetup = () => {
@@ -737,7 +735,7 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
       <div className="min-h-screen bg-[#09090C] text-white flex flex-col items-center justify-center gap-4 select-none">
         <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
         <span className="font-mono text-xs text-neutral-400 tracking-widest uppercase">
-          Memverifikasi sesi keamanan...
+          Verifying security session...
         </span>
       </div>
     );
@@ -920,7 +918,7 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
             >
               <div className="flex items-center gap-3">
                 <Palette className="w-4 h-4 text-primary" />
-                <span>Tema &amp; Warna Web</span>
+                <span>Web Theme &amp; Colors</span>
               </div>
               <span
                 className="w-2.5 h-2.5 rounded-full border border-white/20 shadow-sm"
@@ -937,7 +935,7 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
             >
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4" />
-                <span>Pesan Masuk</span>
+                <span>Messages</span>
               </div>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-blue-500/15 text-blue-400 font-bold">
                 {contacts.length}
@@ -953,11 +951,11 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
             >
               <div className="flex items-center gap-3">
                 <BookOpen className="w-4 h-4" />
-                <span>Buku Tamu</span>
+                <span>Guestbook</span>
               </div>
               {guestbookPending.length > 0 ? (
                 <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-500 text-[10px] font-mono font-bold">
-                  {guestbookPending.length} Baru
+                  {guestbookPending.length} New
                 </span>
               ) : (
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400 font-bold">
@@ -1018,7 +1016,7 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
             }`}
           >
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-            <span>Kembali ke Web</span>
+            <span>Back to Web</span>
           </Link>
 
           <div className="flex items-center justify-between pt-1">
@@ -1042,7 +1040,7 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
             <button
               onClick={handleLogout}
               className="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 transition-colors cursor-pointer"
-              title="Keluar dari Dashboard"
+              title="Sign Out of Dashboard"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -1066,15 +1064,15 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-inherit">
             <div>
               <h1 className="font-display font-extrabold text-2xl tracking-tight">
-                {activeTab === 'overview' && 'Ringkasan Studio'}
-                {activeTab === 'projects' && 'Kelola Proyek (CRUD)'}
-                {activeTab === 'content' && 'Kelola Konten & Bio'}
-                {activeTab === 'theme' && 'Kustomisasi Tema & Warna Web'}
-                {activeTab === 'contacts' && 'Pesan Kontak Masuk'}
-                {activeTab === 'guestbook' && 'Moderasi Buku Tamu (Guestbook)'}
+                {activeTab === 'overview' && 'Studio Overview'}
+                {activeTab === 'projects' && 'Manage Projects (CRUD)'}
+                {activeTab === 'content' && 'Manage Content & Bio'}
+                {activeTab === 'theme' && 'Web Theme & Color Customizer'}
+                {activeTab === 'contacts' && 'Incoming Contact Messages'}
+                {activeTab === 'guestbook' && 'Guestbook Moderation'}
               </h1>
               <p className={`text-xs font-sans mt-0.5 ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-                Kelola seluruh konten, proyek, dan respon pengunjung secara aman.
+                Securely manage all portfolio content, projects, and visitor responses.
               </p>
             </div>
 
@@ -1091,7 +1089,7 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
                 }`}
               >
                 <span className="w-2.5 h-2.5 rounded-full shadow-sm" style={{ backgroundColor: selectedThemeColor }} />
-                <span>Warna: {selectedThemeColor}</span>
+                <span>Color: {selectedThemeColor}</span>
               </button>
 
               <button
@@ -1163,7 +1161,7 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
               onAddSkill={() => {
                 if (!newSkill.name.trim()) return;
                 setSiteContentForm((prev) => ({ ...prev, skills: [...prev.skills, { ...newSkill }] }));
-                showNotice(`Keahian "${newSkill.name}" berhasil ditambahkan.`);
+                showNotice(`Skill "${newSkill.name}" added successfully.`);
                 setNewSkill({ name: '', category: 'frontend', level: '90%', tag: 'Frontend' });
               }}
               onRemoveSkill={(index) =>
@@ -1197,7 +1195,7 @@ CREATE POLICY "Authenticated manage contacts" ON public.contacts FOR SELECT, DEL
               onCustomHexChange={handleCustomHexChange}
               onCopyHex={(hex) => {
                 navigator.clipboard.writeText(hex);
-                showNotice(`Kode warna ${hex} berhasil disalin!`);
+                showNotice(`Color code ${hex} copied to clipboard!`);
               }}
             />
           )}

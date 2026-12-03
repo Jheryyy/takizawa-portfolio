@@ -181,17 +181,17 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
 
       if (res.error) {
         console.error('Guestbook submit error:', res.error.message);
-        onNotifyToast('Gagal mengirim pesan. Silakan coba beberapa saat lagi.');
+        onNotifyToast('Failed to send message. Please try again in a moment.');
         return;
       }
 
       setName('');
       setHandle('');
       setMessage('');
-      onNotifyToast('Pesan terkirim! Pesan akan tampil setelah disetujui (ACC) oleh admin.');
+      onNotifyToast('Message sent! It will appear once approved by the admin.');
     } catch (err) {
       console.error('Guestbook submit error:', err);
-      onNotifyToast('Terjadi kesalahan jaringan saat mengirim pesan.');
+      onNotifyToast('A network error occurred while sending your message.');
     } finally {
       setSubmitting(false);
     }
@@ -235,17 +235,17 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
 
       if (res.error) {
         console.error('Reply submit error:', res.error.message);
-        onNotifyToast('Gagal mengirim balasan. Silakan coba lagi.');
+        onNotifyToast('Failed to send reply. Please try again.');
         return;
       }
 
       setReplyingToId(null);
       setReplyForm({ name: '', handle: '', message: '' });
-      onNotifyToast('Balasan terkirim! Akan tampil setelah disetujui (ACC) admin.');
+      onNotifyToast('Reply sent! It will appear once approved by the admin.');
       fetchApprovedGuestbook();
     } catch (err) {
       console.error('Error submitting reply:', err);
-      onNotifyToast('Gagal mengirim balasan.');
+      onNotifyToast('Failed to send reply.');
     } finally {
       setSubmittingReply(false);
     }
@@ -256,7 +256,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
       const rawLiked = localStorage.getItem('takizawa_liked_gb_ids');
       const likedIds: string[] = rawLiked ? JSON.parse(rawLiked) : [];
       if (likedIds.includes(id)) {
-        onNotifyToast('Kamu sudah memberi apresiasi pada pesan ini.');
+        onNotifyToast('You have already appreciated this message.');
         return;
       }
       likedIds.push(id);
@@ -313,7 +313,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
           Words, Thoughts &amp; Signatures
         </h2>
         <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-2xl font-sans">
-          Tinggalkan pesan, feedback, atau sapaan hangat. Seluruh pesan tampil secara terbuka setelah disetujui oleh admin.
+          Leave a message, feedback, or warm hello. All entries are publicly displayed after admin approval.
         </p>
       </div>
 
@@ -328,11 +328,11 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-primary" />
               <h3 className="font-display font-bold text-lg text-neutral-950 dark:text-white">
-                Tinggalkan Pesan
+                Leave a Note
               </h3>
             </div>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed font-sans">
-              Masukan seputar website, proyek, atau tawaran kolaborasi.
+              Feedback about the website, projects, or collaboration inquiries.
             </p>
           </div>
 
@@ -342,7 +342,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                 htmlFor="gbName"
                 className="block text-xs font-semibold text-neutral-800 dark:text-neutral-200"
               >
-                Nama Lengkap <span className="text-primary">*</span>
+                Full Name <span className="text-primary">*</span>
               </label>
               <input
                 id="gbName"
@@ -350,7 +350,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="cth: Sarah Jenkins"
+                placeholder="e.g. Sarah Jenkins"
                 className="w-full px-4 py-2.5 rounded-xl bg-canvas border border-hairline text-xs sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all font-sans"
               />
             </div>
@@ -360,7 +360,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                 htmlFor="gbHandle"
                 className="block text-xs font-semibold text-neutral-800 dark:text-neutral-200"
               >
-                Username / Sosial (Opsional)
+                Username / Social (Optional)
               </label>
               <input
                 id="gbHandle"
@@ -374,7 +374,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
 
             <div className="space-y-1.5">
               <label className="block text-xs font-semibold text-neutral-800 dark:text-neutral-200">
-                Peran / Identitas
+                Role / Identity
               </label>
               <div className="flex flex-wrap gap-1.5">
                 {ROLE_OPTIONS.map((r) => (
@@ -399,7 +399,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                 htmlFor="gbMessage"
                 className="block text-xs font-semibold text-neutral-800 dark:text-neutral-200"
               >
-                Pesan / Kesan <span className="text-primary">*</span>
+                Message / Note <span className="text-primary">*</span>
               </label>
               <textarea
                 id="gbMessage"
@@ -407,7 +407,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Ketikkan pesan, kritik, atau saran..."
+                placeholder="Write your message, feedback, or suggestion..."
                 className="w-full px-4 py-3 rounded-xl bg-canvas border border-hairline text-xs sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-none font-sans leading-relaxed"
               />
             </div>
@@ -417,7 +417,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
               disabled={submitting}
               className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary hover:bg-tertiary font-sans text-xs sm:text-sm font-bold transition-all shadow-md hover:shadow-primary/25 cursor-pointer disabled:opacity-50"
             >
-              <span>{submitting ? 'Mengirim...' : 'Kirim Tanda Tangan'}</span>
+              <span>{submitting ? 'Sending...' : 'Sign Guestbook'}</span>
               <Send className="w-3.5 h-3.5" />
             </button>
           </form>
@@ -445,10 +445,10 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
             {entries.length === 0 ? (
               <div className="p-12 text-center rounded-3xl bg-surface border border-hairline space-y-2">
                 <p className="text-sm font-sans text-neutral-500 font-medium">
-                  Belum ada pesan yang disetujui.
+                  No approved messages yet.
                 </p>
                 <p className="text-xs text-neutral-400 font-sans">
-                  Jadilah yang pertama mengisi buku tamu ini melalui formulir di samping.
+                  Be the first to sign this guestbook using the form on the left.
                 </p>
               </div>
             ) : (
@@ -485,7 +485,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                         type="button"
                         onClick={() => handleLike(entry.id)}
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-canvas border border-hairline hover:border-primary/40 text-xs font-mono font-medium text-neutral-700 dark:text-neutral-300 hover:text-primary transition-colors cursor-pointer"
-                        title="Beri Apresiasi"
+                        title="Appreciate"
                       >
                         <Flame className="w-3.5 h-3.5 text-primary" />
                         <span>{entry.likes}</span>
@@ -504,7 +504,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                         }`}
                       >
                         <CornerDownRight className="w-3 h-3" />
-                        <span>Balas</span>
+                        <span>Reply</span>
                       </button>
                     </div>
                   </div>
@@ -521,7 +521,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-sans text-primary font-bold flex items-center gap-1.5">
                           <CornerDownRight className="w-3.5 h-3.5" />
-                          Balas kepada {entry.name}
+                          Reply to {entry.name}
                         </span>
                         <button
                           type="button"
@@ -536,7 +536,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                         <input
                           type="text"
                           required
-                          placeholder="Nama Anda *"
+                          placeholder="Your Name *"
                           value={replyForm.name}
                           onChange={(e) => setReplyForm({ ...replyForm, name: e.target.value })}
                           className="px-3 py-2 rounded-xl bg-surface border border-hairline text-xs text-neutral-900 dark:text-white focus:outline-none focus:border-primary font-sans"
@@ -553,7 +553,7 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                       <textarea
                         required
                         rows={2}
-                        placeholder={`Tuliskan balasan untuk ${entry.name}...`}
+                        placeholder={`Write a reply to ${entry.name}...`}
                         value={replyForm.message}
                         onChange={(e) => setReplyForm({ ...replyForm, message: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-surface border border-hairline text-xs text-neutral-900 dark:text-white focus:outline-none focus:border-primary resize-none font-sans leading-relaxed"
@@ -565,14 +565,14 @@ export function GuestbookSection({ onNotifyToast }: GuestbookSectionProps) {
                           onClick={() => setReplyingToId(null)}
                           className="px-3 py-1.5 rounded-full text-xs font-sans text-neutral-500 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
                         >
-                          Batal
+                          Cancel
                         </button>
                         <button
                           type="submit"
                           disabled={submittingReply}
                           className="px-4 py-1.5 rounded-full bg-primary hover:bg-tertiary font-sans text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
                         >
-                          {submittingReply ? 'Mengirim...' : 'Kirim Balasan'}
+                          {submittingReply ? 'Sending...' : 'Send Reply'}
                         </button>
                       </div>
                     </form>

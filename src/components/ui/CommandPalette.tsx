@@ -112,7 +112,7 @@ export function CommandPalette() {
       {
         id: 'nav-home',
         label: 'Home',
-        subtitle: 'Kembali ke bagian atas',
+        subtitle: 'Back to top',
         group: 'Navigation',
         keywords: 'hero top landing',
         icon: <Home className="w-4 h-4" />,
@@ -121,7 +121,7 @@ export function CommandPalette() {
       {
         id: 'nav-about',
         label: 'About & Tech Stack',
-        subtitle: 'Profil, keahlian, dan teknologi',
+        subtitle: 'Profile, skills, and technologies',
         group: 'Navigation',
         keywords: 'skills stack bio',
         icon: <User className="w-4 h-4" />,
@@ -130,7 +130,7 @@ export function CommandPalette() {
       {
         id: 'nav-design-lab',
         label: 'Design & Code Token Lab',
-        subtitle: 'Uji border radius, elevation, dan CSS token live',
+        subtitle: 'Test border radius, elevation, and live CSS tokens',
         group: 'Navigation',
         keywords: 'playground lab ui ux design tokens css',
         icon: <Sliders className="w-4 h-4 text-primary" />,
@@ -145,7 +145,7 @@ export function CommandPalette() {
       {
         id: 'nav-projects',
         label: 'Selected Projects',
-        subtitle: 'Lihat showcase karya pilihan',
+        subtitle: 'Explore curated works showcase',
         group: 'Navigation',
         keywords: 'works portfolio case study',
         icon: <FolderGit2 className="w-4 h-4" />,
@@ -154,7 +154,7 @@ export function CommandPalette() {
       {
         id: 'nav-credentials',
         label: 'Credentials, Profile & GitHub Activity',
-        subtitle: 'Halaman /about lengkap + live repos',
+        subtitle: 'Full /about page + live repositories',
         group: 'Navigation',
         keywords: 'profile github education pplg credentials',
         icon: <Sparkles className="w-4 h-4" />,
@@ -163,7 +163,7 @@ export function CommandPalette() {
       {
         id: 'nav-guestbook',
         label: 'Guestbook',
-        subtitle: 'Tinggalkan tanda tangan & pesan publik',
+        subtitle: 'Leave a signature & public message',
         group: 'Navigation',
         keywords: 'comments threads signatures',
         icon: <MessageSquare className="w-4 h-4" />,
@@ -172,7 +172,7 @@ export function CommandPalette() {
       {
         id: 'nav-contact',
         label: 'Contact & 3D Badge',
-        subtitle: 'Kirim pesan atau interaksi Lanyard 3D',
+        subtitle: 'Send a message or interact with the 3D Lanyard',
         group: 'Navigation',
         keywords: 'email hire inquiry lanyard',
         icon: <Mail className="w-4 h-4" />,
@@ -181,7 +181,7 @@ export function CommandPalette() {
       {
         id: 'nav-admin',
         label: 'Admin Studio',
-        subtitle: 'Buka dashboard pengelolaan konten (/admin)',
+        subtitle: 'Open content management dashboard (/admin)',
         group: 'Navigation',
         keywords: 'dashboard login cms',
         icon: <ShieldCheck className="w-4 h-4" />,
@@ -321,7 +321,7 @@ export function CommandPalette() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Ketik perintah, proyek, atau halaman... (cth: Design Lab, Dark, CV)"
+            placeholder="Type a command, project, or page... (e.g. Design Lab, Dark, CV)"
             className="flex-1 bg-transparent border-none outline-none text-sm font-sans placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
           />
           <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-white/10 border border-neutral-200 dark:border-white/10 font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
@@ -338,7 +338,7 @@ export function CommandPalette() {
           >
             {filteredItems.length === 0 ? (
               <div className="py-10 text-center text-xs font-mono text-neutral-500">
-                Tidak ada perintah yang cocok untuk &quot;{query}&quot;
+                No commands matching &quot;{query}&quot;
               </div>
             ) : (
               groups.map((group) => {
@@ -426,7 +426,7 @@ export function CommandPalette() {
                 </div>
               </div>
               <div className="pt-3 border-t border-neutral-200 dark:border-white/10 text-[11px] font-mono text-neutral-400 flex items-center justify-between">
-                <span>Tekan Enter untuk buka</span>
+                <span>Press Enter to open</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-primary" />
               </div>
             </div>
@@ -436,8 +436,8 @@ export function CommandPalette() {
         {/* Footer Shortcut Hints */}
         <div className="px-5 py-2.5 border-t border-neutral-200 dark:border-white/10 bg-neutral-50/80 dark:bg-white/[0.02] flex items-center justify-between text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
           <div className="flex items-center gap-3">
-            <span>↑↓ Navigasi</span>
-            <span>↵ Pilih</span>
+            <span>↑↓ Navigate</span>
+            <span>↵ Select</span>
           </div>
           <span>Takizawa Command Palette</span>
         </div>

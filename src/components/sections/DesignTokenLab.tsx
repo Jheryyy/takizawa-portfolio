@@ -312,10 +312,10 @@ export function DesignTokenLab() {
               Crafted Design System
             </h5>
             <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed">
-              Klik atau tahan kartu ini untuk menguji kurva animasi{' '}
-              <strong className="text-primary">{motion}</strong>, radius{' '}
-              <strong className="text-primary">{radius}</strong>, dan material{' '}
-              <strong className="text-primary">{surface}</strong>.
+              Click or hold this card to test the{' '}
+              <strong className="text-primary">{motion}</strong> animation curve,{' '}
+              <strong className="text-primary">{radius}</strong> radius, and{' '}
+              <strong className="text-primary">{surface}</strong> surface material.
             </p>
 
             <div className="mt-5 pt-4 border-t border-hairline flex items-center justify-between gap-3">
@@ -337,7 +337,7 @@ export function DesignTokenLab() {
         </div>
 
         <p className="relative z-10 text-center text-[11px] font-mono text-neutral-400 pt-2">
-          Tip: Coba klik &amp; tahan kartu atau ubah switch di kanan atas kartu
+          Tip: Try clicking &amp; holding the card or toggling the switch in the top-right corner
         </p>
       </div>
     </div>

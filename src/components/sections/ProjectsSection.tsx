@@ -117,7 +117,7 @@ export function ProjectsSection({
       {/* Content */}
       {filteredProjects.length === 0 ? (
         <div className="mt-8 p-12 rounded-3xl bg-surface border border-hairline text-center text-sm text-neutral-500 dark:text-neutral-400">
-          Belum ada proyek pada kategori ini.
+          No projects in this category yet.
         </div>
       ) : (
         <div className="mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">

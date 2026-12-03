@@ -48,9 +48,9 @@ export function AdminGuestbookTab({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="font-display font-bold text-xl">Moderasi Buku Tamu (Guestbook)</h3>
+          <h3 className="font-display font-bold text-xl">Guestbook Moderation</h3>
           <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-            Setiap pesan atau balasan publik wajib di-ACC terlebih dahulu sebelum tampil di website.
+            Every public message or reply must be approved before appearing on the website.
           </p>
         </div>
 
@@ -67,7 +67,7 @@ export function AdminGuestbookTab({
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
-            Menunggu ACC ({guestbookPending.length})
+            Pending ({guestbookPending.length})
           </button>
           <button
             onClick={() => setGuestbookTab('approved')}
@@ -77,7 +77,7 @@ export function AdminGuestbookTab({
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
-            Sudah Live ({guestbookApproved.length})
+            Live ({guestbookApproved.length})
           </button>
         </div>
       </div>
@@ -91,7 +91,7 @@ export function AdminGuestbookTab({
               }`}
             >
               <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
-              <p className="font-bold">Semua pesan sudah dimoderasi!</p>
+              <p className="font-bold">All messages have been moderated!</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -113,12 +113,12 @@ export function AdminGuestbookTab({
                           <span className="text-xs font-mono text-neutral-400">{entry.handle}</span>
                           {entry.isReply && (
                             <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 font-mono font-bold">
-                              Balasan
+                              Reply
                             </span>
                           )}
                         </div>
                         <span className="text-[11px] font-mono text-neutral-400">
-                          {entry.role} &bull; {new Date(entry.created_at).toLocaleString('id-ID')}
+                          {entry.role} &bull; {new Date(entry.created_at).toLocaleString('en-US')}
                         </span>
                       </div>
                     </div>
@@ -129,14 +129,14 @@ export function AdminGuestbookTab({
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-mono text-xs font-bold transition-all shadow-sm cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>ACC &amp; Tayangkan</span>
+                        <span>Approve &amp; Publish</span>
                       </button>
                       <button
                         onClick={() => onDelete(entry.id)}
                         className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/30 font-mono text-xs transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                        <span>Tolak</span>
+                        <span>Reject</span>
                       </button>
                     </div>
                   </div>
@@ -159,7 +159,7 @@ export function AdminGuestbookTab({
                 isDark ? 'bg-white/[0.02] border-white/10 text-neutral-400' : 'bg-white border-slate-200 text-slate-500'
               }`}
             >
-              Belum ada pesan yang disetujui untuk tampil di website.
+              No approved messages yet to display on the website.
             </div>
           ) : (
             <div className="space-y-4">
@@ -182,11 +182,11 @@ export function AdminGuestbookTab({
                           <span className="font-bold text-sm">{entry.name}</span>
                           <span className="text-xs font-mono text-neutral-400">{entry.handle}</span>
                           <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 font-mono font-bold">
-                            Aktif di Web
+                            Live on Web
                           </span>
                         </div>
                         <span className="text-[11px] font-mono text-neutral-400">
-                          {entry.role} &bull; {new Date(entry.created_at).toLocaleString('id-ID')}
+                          {entry.role} &bull; {new Date(entry.created_at).toLocaleString('en-US')}
                         </span>
                       </div>
                     </div>
@@ -205,7 +205,7 @@ export function AdminGuestbookTab({
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-mono text-xs font-bold transition-all shadow-sm cursor-pointer"
                       >
                         <CornerDownRight className="w-3.5 h-3.5" />
-                        <span>Balas [ADMIN]</span>
+                        <span>Reply [ADMIN]</span>
                       </button>
 
                       <button
@@ -216,12 +216,12 @@ export function AdminGuestbookTab({
                             : 'bg-slate-100 border-slate-200 text-slate-600 hover:text-amber-600'
                         }`}
                       >
-                        Batalkan ACC
+                        Revoke Approval
                       </button>
                       <button
                         onClick={() => onDelete(entry.id)}
                         className="p-1.5 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
-                        title="Hapus Pesan"
+                        title="Delete Message"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -237,7 +237,7 @@ export function AdminGuestbookTab({
                       <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-bold flex items-center gap-1.5">
                         <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
                         <span>
-                          {entry.replies.length} Balasan ({entry.replies.filter((r) => r.isAdminReply).length} Admin)
+                          {entry.replies.length} Replies ({entry.replies.filter((r) => r.isAdminReply).length} Admin)
                         </span>
                       </div>
                       <div className="space-y-2 border-l-2 border-emerald-500/25 pl-3.5">
@@ -267,14 +267,14 @@ export function AdminGuestbookTab({
                                   <span className="text-[10px] font-mono text-neutral-500">{reply.role}</span>
                                 )}
                                 <span className="text-[10px] font-mono text-neutral-400">
-                                  &bull; {new Date(reply.created_at).toLocaleString('id-ID')}
+                                  &bull; {new Date(reply.created_at).toLocaleString('en-US')}
                                 </span>
                               </div>
 
                               <button
                                 onClick={() => onDelete(reply.id)}
                                 className="p-1 rounded text-neutral-400 hover:text-red-500 hover:bg-red-500/10 cursor-pointer"
-                                title="Hapus Balasan"
+                                title="Delete Reply"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -307,14 +307,14 @@ export function AdminGuestbookTab({
                             </span>
                           </div>
                           <span className="text-[11px] font-mono text-neutral-400">
-                            Membalas @{entry.handle.replace('@', '')}
+                            Replying to @{entry.handle.replace('@', '')}
                           </span>
                         </div>
 
                         <textarea
                           value={adminReplyText}
                           onChange={(e) => setAdminReplyText(e.target.value)}
-                          placeholder={`Tulis balasan resmi admin untuk ${entry.name}...`}
+                          placeholder={`Write an official admin reply for ${entry.name}...`}
                           rows={2}
                           className={`w-full px-3 py-2 rounded-xl text-xs font-sans border outline-none resize-none transition-all ${
                             isDark
@@ -334,7 +334,7 @@ export function AdminGuestbookTab({
                               isDark ? 'border-white/10 text-neutral-400 hover:text-white' : 'border-slate-300 text-slate-600 hover:text-slate-900'
                             }`}
                           >
-                            Batal
+                            Cancel
                           </button>
                           <button
                             type="button"
@@ -343,7 +343,7 @@ export function AdminGuestbookTab({
                             className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-mono text-xs font-bold disabled:opacity-50 cursor-pointer shadow-md"
                           >
                             <Send className="w-3.5 h-3.5" />
-                            <span>{isSubmittingAdminReply ? 'Mengirim...' : 'Kirim Balasan [ADMIN]'}</span>
+                            <span>{isSubmittingAdminReply ? 'Sending...' : 'Send Reply [ADMIN]'}</span>
                           </button>
                         </div>
                       </div>
